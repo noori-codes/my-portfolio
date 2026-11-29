@@ -1,17 +1,13 @@
-import { BuilderNote } from "@/components/BuilderNote";
-import { ContactClose } from "@/components/ContactClose";
+import { ContactCta } from "@/components/ContactCta";
+import { FeaturedWork } from "@/components/FeaturedWork";
 import { Hero } from "@/components/Hero";
-import { HowIBuild } from "@/components/HowIBuild";
-import { SelectedWork } from "@/components/SelectedWork";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <SelectedWork />
-      <HowIBuild />
-      <BuilderNote />
-      <ContactClose />
+      <FeaturedWork />
+      <ContactCta />
     </>
   );
 }
