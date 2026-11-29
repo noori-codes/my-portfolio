@@ -35,7 +35,14 @@ export const site = {
   logoMark: "/images/imx-mark.png",
   ogImage: "/images/og-card.jpg",
   summary:
-    "I build and ship full-stack products like FrameOne, LinkHub, and IMX OS—auth, APIs, polished UIs, and real deploy pipelines. Focused on product thinking, clean architecture, and work that holds up in production.",
+    "Full-stack JavaScript developer in Kabul. I ship web apps with React, Next.js, Node, and NestJS—FrameOne, LinkHub, and IMX OS are live. Before that I taught computing at two centers in the city.",
+  about: {
+    lead: "Build it. Ship it.",
+    paragraphs: [
+      "I started by teaching computers in Kabul—Windows, Linux, Office, Photoshop, then HTML and CSS in the classroom. That work taught me how to explain systems clearly and how people actually learn software.",
+      "Now I build and ship full-stack products myself: auth, APIs, databases, and the UI people touch. FrameOne, LinkHub, and IMX OS are public deploys—not slides. I still care about the same thing I did when I taught: make it understandable, then make it solid.",
+    ],
+  },
   nav: [
     { name: "Work", path: "/#work" },
     { name: "About", path: "/#about" },
@@ -310,41 +317,19 @@ export const site = {
    */
   secondarySlugs: ["the-wild-oasis"] as const,
   education: {
-    level: "High School",
-    grade: "Grade 11",
-    note: "Building professional skills through projects and continuous self-learning.",
+    school: "Ghazi Ada School",
+    credential: "High School Diploma",
+    detail: "Graduated 2026 · Kabul",
   },
   languages: [
     { name: "Dari", level: "Native" },
-    { name: "English", level: "Intermediate — continuously improving" },
-  ],
-  services: [
-    {
-      title: "Full-Stack Web Development",
-      description:
-        "End-to-end apps—from database design to polished UI—on a modern JavaScript stack.",
-    },
-    {
-      title: "Backend API Development",
-      description:
-        "RESTful APIs with Express, MongoDB, authentication, and secure data handling.",
-    },
-    {
-      title: "Frontend Development",
-      description:
-        "Responsive interfaces with React, Next.js, and Tailwind CSS.",
-    },
+    { name: "English", level: "Upper intermediate" },
+    { name: "Pashto", level: "Intermediate" },
   ],
   learning: [
     "Advanced Next.js",
-    "Backend Architecture",
-    "Linux Administration",
-    "Modern JavaScript",
-  ],
-  goals: [
-    "Grow as a professional full-stack engineer",
-    "Ship high-quality, scalable web applications",
-    "Contribute to open source",
+    "Backend architecture",
+    "Linux administration",
   ],
   contact: {
     email: "imrannoori1919@gmail.com",
