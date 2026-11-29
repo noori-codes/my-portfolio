@@ -9,8 +9,6 @@ export function ContactCta() {
       id="contact"
       className="contact-section scroll-mt-[var(--header-h)] py-20 sm:py-28"
     >
-      <div className="contact-section__glow" aria-hidden />
-
       <div className="page-shell relative">
         <Reveal className="contact-section__layout">
           <div className="contact-section__intro">

@@ -26,7 +26,6 @@ export function FeaturedProject({
       }`}
     >
       <div className="flagship__media">
-        <div className="flagship__glow" aria-hidden />
         {project.image ? (
           <BrowserFrame
             src={project.image}

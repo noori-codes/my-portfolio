@@ -32,7 +32,7 @@ export function ProjectCard({ project, index }: Props) {
               className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
             />
           ) : (
-            <span className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(ellipse_at_30%_20%,rgba(var(--accent-rgb),0.1),transparent_55%)] font-mono text-[10px] tracking-[0.14em] text-muted-dim uppercase">
+            <span className="absolute inset-0 flex items-center justify-center font-mono text-[10px] tracking-[0.14em] text-muted-dim uppercase">
               {project.name.slice(0, 2)}
             </span>
           )}

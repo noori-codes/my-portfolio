@@ -17,7 +17,7 @@ export function AboutSection() {
                 alt={site.fullName}
                 fill
                 sizes="(max-width: 1024px) 80vw, 360px"
-                className="object-cover object-[center_12%] saturate-[0.94]"
+                className="object-cover object-[center_top] saturate-[0.94]"
               />
             </div>
             <p className="about-layout__caption">

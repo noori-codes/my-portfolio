@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --background: #050706;
-  --foreground: #eef4f0;
-  --muted: #8f9e95;
-  --muted-dim: #7a8a80;
-  --surface: #0a100d;
-  --surface-2: #0e1511;
-  --border: #1a231e;
-  --accent: #3ecf8e;
-  --accent-dim: #2aad6f;
-  --accent-rgb: 62, 207, 142;
-  --accent-glow: rgba(var(--accent-rgb), 0.1);
-  --accent-ink: #04140c;
+  --background: #0c0c0b;
+  --foreground: #eceae6;
+  --muted: #8d8a84;
+  --muted-dim: #6c6964;
+  --surface: #121211;
+  --surface-2: #181816;
+  --border: #262522;
+  --accent: #eceae6;
+  --accent-dim: #d4d0c8;
+  --accent-rgb: 236, 234, 230;
+  --accent-glow: rgba(var(--accent-rgb), 0.08);
+  --accent-ink: #111110;
   --header-h: 4rem;
   --page-x: 1.25rem;
   --content-max: 72rem;
@@ -64,12 +64,7 @@ body {
 }
 
 .site-bg__glow {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 70% 50% at 75% 0%, rgba(var(--accent-rgb), 0.09), transparent 58%),
-    radial-gradient(ellipse 45% 40% at 8% 25%, rgba(var(--accent-rgb), 0.05), transparent 62%),
-    radial-gradient(ellipse 55% 45% at 45% 100%, rgba(255, 255, 255, 0.02), transparent 55%);
+  display: none;
 }
 
 .site-bg__noise {
@@ -162,19 +157,18 @@ a {
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
 }
 
 .section-label::before {
   content: "";
-  width: 0.4rem;
-  height: 0.4rem;
+  width: 0.75rem;
+  height: 1px;
   flex-shrink: 0;
-  background: var(--accent);
-  opacity: 0.9;
+  background: var(--foreground);
+  opacity: 0.55;
 }
 
 .section-title {
@@ -227,7 +221,6 @@ a {
 .btn-primary:hover {
   background: var(--accent-dim);
   color: var(--accent-ink);
-  box-shadow: 0 10px 28px -14px rgba(var(--accent-rgb), 0.55);
 }
 
 .btn-outline {
@@ -305,7 +298,7 @@ a {
 }
 
 .nav-link.is-active {
-  color: var(--accent);
+  color: var(--foreground);
 }
 
 .nav-link.is-active::after {
@@ -730,16 +723,7 @@ button.browser-frame__url {
 }
 
 .flagship__glow {
-  pointer-events: none;
-  position: absolute;
-  inset: 8% -6% -10% -6%;
-  z-index: 0;
-  background: radial-gradient(
-    ellipse at 50% 60%,
-    rgba(var(--accent-rgb), 0.14),
-    transparent 68%
-  );
-  filter: blur(8px);
+  display: none;
 }
 
 .flagship__media .browser-frame {
@@ -969,15 +953,7 @@ button.browser-frame__url {
 }
 
 .contact-section__glow {
-  pointer-events: none;
-  position: absolute;
-  inset: auto 0 -20% 0;
-  height: 55%;
-  background: radial-gradient(
-    ellipse 55% 70% at 70% 100%,
-    rgba(var(--accent-rgb), 0.09),
-    transparent 70%
-  );
+  display: none;
 }
 
 .contact-section__layout {
@@ -1243,9 +1219,8 @@ button.browser-frame__url {
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
   color: var(--muted);
 }
 
@@ -1281,43 +1256,6 @@ button.browser-frame__url {
   gap: 0.85rem 1.25rem;
 }
 
-.hero-atmosphere {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-}
-
-.hero-atmosphere__glow {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(
-      ellipse 55% 60% at 88% 42%,
-      rgba(var(--accent-rgb), 0.1),
-      transparent 58%
-    ),
-    radial-gradient(
-      ellipse 40% 45% at 12% 70%,
-      rgba(var(--accent-rgb), 0.04),
-      transparent 55%
-    );
-}
-
-.hero-atmosphere__grid {
-  position: absolute;
-  inset: 0;
-  opacity: 0.22;
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--border) 85%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--border) 85%, transparent) 1px, transparent 1px);
-  background-size: 4.5rem 4.5rem;
-  mask-image: radial-gradient(ellipse 70% 65% at 70% 45%, black 10%, transparent 72%);
-}
-
-/*
-  One silhouette only: shared radius for photo + inset ring.
-  Dots sit outside the edge. Breath is lift + tiny morph — no tilt fight.
-*/
 .hero-photo-wrap {
   position: relative;
   isolation: isolate;
@@ -1335,7 +1273,6 @@ button.browser-frame__url {
   will-change: transform, border-radius;
 }
 
-/* Ring inherits the same radius so it never fights the crop */
 .hero-photo::after {
   content: "";
   position: absolute;

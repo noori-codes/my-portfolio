@@ -5,14 +5,9 @@ import { site } from "@/lib/site";
 export function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-border">
-      <div className="hero-atmosphere" aria-hidden>
-        <div className="hero-atmosphere__glow" />
-        <div className="hero-atmosphere__grid" />
-      </div>
-
       <div className="page-shell relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12 lg:py-24">
         <div className="max-w-xl">
-          <p className="animate-rise font-mono text-[11px] tracking-[0.18em] text-accent uppercase">
+          <p className="animate-rise font-mono text-[13px] text-muted">
             {site.fullName}
             <span className="text-muted-dim"> · </span>
             {site.location}
@@ -52,7 +47,7 @@ export function Hero() {
                 fill
                 priority
                 sizes="(max-width: 1024px) 90vw, 420px"
-                className="object-cover object-[center_14%] saturate-[0.94] contrast-[1.03]"
+                className="object-cover object-[center_top] saturate-[0.94] contrast-[1.03]"
               />
               <div className="hero-photo-veil" aria-hidden />
             </div>
