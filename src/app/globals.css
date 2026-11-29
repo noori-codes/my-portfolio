@@ -64,15 +64,15 @@ body {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 60% 45% at 70% 0%, rgba(var(--accent-rgb), 0.06), transparent 55%),
-    radial-gradient(ellipse 40% 35% at 10% 30%, rgba(var(--accent-rgb), 0.035), transparent 60%),
-    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(255, 255, 255, 0.015), transparent 55%);
+    radial-gradient(ellipse 70% 50% at 75% 0%, rgba(var(--accent-rgb), 0.09), transparent 58%),
+    radial-gradient(ellipse 45% 40% at 8% 25%, rgba(var(--accent-rgb), 0.05), transparent 62%),
+    radial-gradient(ellipse 55% 45% at 45% 100%, rgba(255, 255, 255, 0.02), transparent 55%);
 }
 
 .site-bg__noise {
   position: absolute;
   inset: 0;
-  opacity: 0.035;
+  opacity: 0.045;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
 }
@@ -521,6 +521,39 @@ button.browser-frame__url {
   border-radius: 58% 42% 52% 48% / 44% 56% 44% 56%;
 }
 
+.hero-atmosphere {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+.hero-atmosphere__glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 55% 60% at 88% 42%,
+      rgba(var(--accent-rgb), 0.1),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 40% 45% at 12% 70%,
+      rgba(var(--accent-rgb), 0.04),
+      transparent 55%
+    );
+}
+
+.hero-atmosphere__grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border) 85%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 85%, transparent) 1px, transparent 1px);
+  background-size: 4.5rem 4.5rem;
+  mask-image: radial-gradient(ellipse 70% 65% at 70% 45%, black 10%, transparent 72%);
+}
+
 /*
   One silhouette only: shared radius for photo + inset ring.
   Dots sit outside the edge. Breath is lift + tiny morph — no tilt fight.
@@ -602,6 +635,45 @@ button.browser-frame__url {
   height: 0.44rem;
   opacity: 0.65;
   animation-delay: 2.2s;
+}
+
+.scroll-mouse {
+  display: flex;
+  justify-content: center;
+  width: 1.35rem;
+  height: 2.15rem;
+  border: 1px solid color-mix(in srgb, var(--muted-dim) 70%, transparent);
+  border-radius: 999px;
+  transition: border-color 0.2s ease;
+}
+
+.scroll-mouse:hover {
+  border-color: var(--accent);
+}
+
+.scroll-mouse__wheel {
+  display: block;
+  width: 0.2rem;
+  height: 0.35rem;
+  margin-top: 0.4rem;
+  border-radius: 999px;
+  background: var(--accent);
+  animation: scroll-wheel 1.6s ease-in-out infinite;
+}
+
+@keyframes scroll-wheel {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(0.55rem);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
 }
 
 @keyframes hero-breathe {

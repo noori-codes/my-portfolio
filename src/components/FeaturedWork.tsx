@@ -1,13 +1,11 @@
 import { FeaturedProject } from "@/components/FeaturedProject";
-import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/Reveal";
 import { site } from "@/lib/site";
 
 export function FeaturedWork() {
   const featured = site.projects.filter((p) => p.featured);
-  const [lead, ...rest] = featured;
 
-  if (!lead) return null;
+  if (featured.length === 0) return null;
 
   return (
     <section
@@ -24,26 +22,17 @@ export function FeaturedWork() {
           </p>
         </Reveal>
 
-        <Reveal>
-          <FeaturedProject project={lead} index={0} />
-        </Reveal>
-
-        {rest.length > 0 ? (
-          <Reveal delay={40} className="mt-16 border-t border-border sm:mt-20">
-            <p className="pt-8 font-mono text-[11px] tracking-[0.14em] text-muted-dim uppercase">
-              Also flagship
-            </p>
-            <div className="mt-2">
-              {rest.map((project, i) => (
-                <ProjectCard
-                  key={project.slug}
-                  project={project}
-                  index={i + 1}
-                />
-              ))}
-            </div>
-          </Reveal>
-        ) : null}
+        <div>
+          {featured.map((project, index) => (
+            <Reveal key={project.slug} delay={index * 40}>
+              <FeaturedProject
+                project={project}
+                index={index}
+                reverse={index % 2 === 1}
+              />
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

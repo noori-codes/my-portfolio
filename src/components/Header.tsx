@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
+import { SocialIcons } from "@/components/SocialIcons";
 import { site } from "@/lib/site";
 
 function navHash(path: string) {
@@ -115,47 +116,53 @@ export function Header() {
           : "border-b border-transparent"
       }`}
     >
-      <div className="page-shell flex h-full items-center justify-between gap-6">
+      <div className="page-shell flex h-full items-center gap-4">
         <BrandLogo size="md" priority wordmark />
 
-        <nav
-          className="hidden items-center gap-8 md:flex"
-          aria-label="Primary"
-        >
-          {site.nav.map((item) => {
-            const active = isActive(item.path);
-            return (
-              <Link
-                key={item.path}
-                href={item.path}
-                className={`nav-link${active ? " is-active" : ""}`}
-                aria-current={active ? "true" : undefined}
-              >
-                {item.name}
-              </Link>
-            );
-          })}
-        </nav>
+        <div className="ml-auto hidden items-center gap-6 md:flex">
+          <nav className="flex items-center gap-7" aria-label="Primary">
+            {site.nav.map((item) => {
+              const active = isActive(item.path);
+              return (
+                <Link
+                  key={item.path}
+                  href={item.path}
+                  className={`nav-link${active ? " is-active" : ""}`}
+                  aria-current={active ? "true" : undefined}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
+          </nav>
 
-        <button
-          ref={menuButtonRef}
-          type="button"
-          className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 border border-border bg-surface/80 transition-colors hover:border-accent/40 md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? "Close navigation" : "Open navigation"}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span
-            className={`block h-px w-3.5 bg-foreground transition-transform ${open ? "translate-y-[3.5px] rotate-45" : ""}`}
-          />
-          <span
-            className={`block h-px w-3.5 bg-foreground ${open ? "opacity-0" : ""}`}
-          />
-          <span
-            className={`block h-px w-3.5 bg-foreground transition-transform ${open ? "-translate-y-[3.5px] -rotate-45" : ""}`}
-          />
-        </button>
+          <span className="h-3.5 w-px bg-border" aria-hidden />
+
+          <SocialIcons />
+        </div>
+
+        <div className="ml-auto flex items-center gap-1 md:hidden">
+          <SocialIcons />
+          <button
+            ref={menuButtonRef}
+            type="button"
+            className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 border border-border bg-surface/80 transition-colors hover:border-accent/40"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close navigation" : "Open navigation"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span
+              className={`block h-px w-3.5 bg-foreground transition-transform ${open ? "translate-y-[3.5px] rotate-45" : ""}`}
+            />
+            <span
+              className={`block h-px w-3.5 bg-foreground ${open ? "opacity-0" : ""}`}
+            />
+            <span
+              className={`block h-px w-3.5 bg-foreground transition-transform ${open ? "-translate-y-[3.5px] -rotate-45" : ""}`}
+            />
+          </button>
+        </div>
       </div>
 
       {open ? (
@@ -184,6 +191,24 @@ export function Header() {
               );
             })}
           </ul>
+          <div className="mt-5 flex flex-col gap-2.5 border-t border-border pt-5">
+            <a
+              href={site.contact.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-sm text-muted transition-colors hover:text-accent"
+            >
+              GitHub ↗
+            </a>
+            <a
+              href={site.contact.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-sm text-muted transition-colors hover:text-accent"
+            >
+              YouTube ↗
+            </a>
+          </div>
         </nav>
       ) : null}
     </header>
