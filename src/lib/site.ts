@@ -46,6 +46,7 @@ export const site = {
   nav: [
     { name: "Work", path: "/#work" },
     { name: "About", path: "/#about" },
+    { name: "Skills", path: "/#skills" },
     { name: "Contact", path: "/#contact" },
   ],
   skills: {
