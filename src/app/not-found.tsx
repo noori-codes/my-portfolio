@@ -18,17 +18,18 @@ export default function NotFound() {
             Back home
           </Link>
           <Link
-            href="/work"
+            href="/#work"
             className="font-mono text-sm text-muted transition-colors hover:text-accent"
           >
             View work →
           </Link>
           <Link
-            href="/contact"
+            href="/#contact"
             className="font-mono text-sm text-muted transition-colors hover:text-accent"
           >
             Contact →
           </Link>
+
         </div>
 
         <p className="mt-14 font-mono text-xs text-muted-dim">

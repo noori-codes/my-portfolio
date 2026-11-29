@@ -26,10 +26,17 @@ export function Hero() {
             {site.headline}
           </p>
 
-          <div className="animate-rise delay-3 mt-10">
-            <Link href="/work" className="btn btn-primary">
+          <div className="animate-rise delay-3 mt-10 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <Link href="/#work" className="btn btn-primary">
               View work
             </Link>
+            <a
+              href={site.contact.cv}
+              download
+              className="font-mono text-sm text-muted transition-colors hover:text-accent"
+            >
+              Download CV ↓
+            </a>
           </div>
         </div>
 

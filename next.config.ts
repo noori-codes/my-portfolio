@@ -5,6 +5,13 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   poweredByHeader: false,
+  async redirects() {
+    return [
+      { source: "/about", destination: "/#about", permanent: true },
+      { source: "/work", destination: "/#work", permanent: true },
+      { source: "/contact", destination: "/#contact", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

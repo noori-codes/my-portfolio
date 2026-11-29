@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { FeaturedProject } from "@/components/FeaturedProject";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/Reveal";
@@ -11,22 +10,18 @@ export function FeaturedWork() {
   if (!lead) return null;
 
   return (
-    <section id="work" className="border-b border-border py-20 sm:py-28">
+    <section
+      id="work"
+      className="scroll-mt-[var(--header-h)] border-b border-border py-20 sm:py-28"
+    >
       <div className="page-shell">
-        <Reveal className="mb-14 flex flex-wrap items-end justify-between gap-4 sm:mb-16">
-          <div>
-            <p className="section-label">Work</p>
-            <h2 className="section-title">Flagship products</h2>
-            <p className="section-lede">
-              Built end to end—auth, APIs, polish, and real deploys.
-            </p>
-          </div>
-          <Link
-            href="/work"
-            className="font-mono text-sm text-muted transition-colors hover:text-accent"
-          >
-            All work →
-          </Link>
+        <Reveal className="mb-14 sm:mb-16">
+          <p className="section-label">Work</p>
+          <h2 className="section-title">Flagship products</h2>
+          <p className="section-lede">
+            Built end to end—auth, APIs, polish, and real deploys. Open a case
+            study for the full write-up.
+          </p>
         </Reveal>
 
         <Reveal>

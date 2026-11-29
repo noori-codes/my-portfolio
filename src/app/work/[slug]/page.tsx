@@ -144,10 +144,10 @@ export default async function ProjectPage({ params }: Props) {
       <section className="border-b border-border py-16 sm:py-24">
         <div className="page-shell">
           <Link
-            href="/work"
+            href="/#work"
             className="font-mono text-xs tracking-wider text-muted transition-colors hover:text-accent"
           >
-            ← All work
+            ← Work
           </Link>
 
           <div className="mt-10 flex flex-wrap items-center gap-3 font-mono text-[10px] tracking-[0.16em] text-muted-dim uppercase">
@@ -302,7 +302,7 @@ export default async function ProjectPage({ params }: Props) {
         <div className="page-shell">
           <p className="font-mono text-sm text-muted">
             Need a similar build?{" "}
-            <Link href="/contact" className="text-accent hover:underline">
+            <Link href="/#contact" className="text-accent hover:underline">
               Message me
             </Link>
             .

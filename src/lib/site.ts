@@ -30,17 +30,16 @@ export const site = {
   /** Compact header / chrome label */
   availabilityShort: "Available",
   /** Bump when site copy/structure changes — used by sitemap lastModified. */
-  contentUpdated: "2026-11-24",
+  contentUpdated: "2026-11-29",
   profileImage: "/images/my-photo.jpg",
   logoMark: "/images/imx-mark.png",
   ogImage: "/images/og-card.jpg",
   summary:
     "I build and ship full-stack products like FrameOne, LinkHub, and IMX OS—auth, APIs, polished UIs, and real deploy pipelines. Focused on product thinking, clean architecture, and work that holds up in production.",
   nav: [
-    { name: "Home", path: "/" },
-    { name: "Work", path: "/work" },
-    { name: "About", path: "/about" },
-    { name: "Contact", path: "/contact" },
+    { name: "Work", path: "/#work" },
+    { name: "About", path: "/#about" },
+    { name: "Contact", path: "/#contact" },
   ],
   skills: {
     frontend: [
@@ -352,6 +351,7 @@ export const site = {
     github: "https://github.com/noori-codes",
     portfolio: "https://noori.qzz.io",
     youtube: "https://www.youtube.com/@techwithimx",
+    cv: "/Imran_Noori_CV.pdf",
   },
 } as const;
 

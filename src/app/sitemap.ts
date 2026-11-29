@@ -16,12 +16,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.contact.portfolio;
   const siteUpdated = parseDay(site.contentUpdated);
 
-  const staticRoutes = ["", "/work", "/about", "/contact"].map((path) => ({
-    url: `${base}${path}`,
-    lastModified: siteUpdated,
-    changeFrequency: "monthly" as const,
-    priority: path === "" ? 1 : 0.8,
-  }));
+  const staticRoutes = [
+    {
+      url: base,
+      lastModified: siteUpdated,
+      changeFrequency: "monthly" as const,
+      priority: 1,
+    },
+  ];
 
   const projectRoutes = site.projects.map((project) => {
     const fromYear = dateFromYear(project.year);

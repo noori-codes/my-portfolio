@@ -64,6 +64,13 @@ export function Footer() {
               >
                 YouTube ↗
               </a>
+              <a
+                href={site.contact.cv}
+                download
+                className="footer-link w-fit font-mono text-sm"
+              >
+                Download CV ↓
+              </a>
               <p className="pt-1 font-mono text-sm text-muted">{site.location}</p>
             </div>
           </div>

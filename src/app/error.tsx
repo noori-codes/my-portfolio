@@ -36,7 +36,7 @@ export default function Error({ error, reset }: Props) {
             Back home →
           </Link>
           <Link
-            href="/contact"
+            href="/#contact"
             className="font-mono text-sm text-muted transition-colors hover:text-accent"
           >
             Contact →
