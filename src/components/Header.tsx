@@ -12,6 +12,10 @@ function navHash(path: string) {
   return i >= 0 ? path.slice(i) : "";
 }
 
+const sectionIds = site.nav
+  .map((item) => navHash(item.path).replace(/^#/, ""))
+  .filter(Boolean);
+
 const FOCUSABLE =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -19,7 +23,7 @@ export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [hash, setHash] = useState("");
+  const [activeHash, setActiveHash] = useState("");
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const onHome = pathname === "/";
@@ -29,18 +33,43 @@ export function Header() {
   }, [pathname]);
 
   useEffect(() => {
-    const syncHash = () => setHash(window.location.hash);
-    syncHash();
-    window.addEventListener("hashchange", syncHash);
-    return () => window.removeEventListener("hashchange", syncHash);
-  }, [pathname]);
+    const onScrollChrome = () => setScrolled(window.scrollY > 12);
+    onScrollChrome();
+    window.addEventListener("scroll", onScrollChrome, { passive: true });
+    return () => window.removeEventListener("scroll", onScrollChrome);
+  }, []);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!onHome) {
+      setActiveHash("");
+      return;
+    }
+
+    const syncFromScroll = () => {
+      const marker = window.scrollY + window.innerHeight * 0.28;
+      let current = "";
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const top = el.offsetTop;
+        if (top <= marker) current = `#${id}`;
+      }
+
+      setActiveHash((prev) => (prev === current ? prev : current));
+    };
+
+    syncFromScroll();
+    window.addEventListener("scroll", syncFromScroll, { passive: true });
+    window.addEventListener("resize", syncFromScroll);
+    window.addEventListener("hashchange", syncFromScroll);
+
+    return () => {
+      window.removeEventListener("scroll", syncFromScroll);
+      window.removeEventListener("resize", syncFromScroll);
+      window.removeEventListener("hashchange", syncFromScroll);
+    };
+  }, [onHome]);
 
   useEffect(() => {
     if (!open) return;
@@ -105,7 +134,7 @@ export function Header() {
   function isActive(path: string) {
     const target = navHash(path);
     if (!target) return false;
-    return onHome && hash === target;
+    return onHome && activeHash === target;
   }
 
   return (
