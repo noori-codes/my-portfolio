@@ -31,7 +31,7 @@ export const site = {
   availabilityShort: "Available",
   /** Bump when site copy/structure changes — used by sitemap lastModified. */
   contentUpdated: "2026-11-29",
-  profileImage: "/images/my-photo.jpg",
+  profileImage: "/images/my-photo.png",
   logoMark: "/images/imx-mark.png",
   ogImage: "/images/og-card.jpg",
   summary:
