@@ -10,22 +10,24 @@ export function AboutSection() {
     >
       <div className="page-shell">
         <Reveal className="about-layout">
-          <div className="about-layout__visual">
-            <div className="about-layout__frame">
-              <Image
-                src={site.profileImage}
-                alt={site.fullName}
-                fill
-                sizes="(max-width: 1024px) 80vw, 360px"
-                className="object-cover object-[center_top] saturate-[0.94]"
-              />
+          <div className="about-layout__visual flex items-center justify-center p-6">
+            <div className="flex flex-col items-center justify-center text-center">
+              {/* Stylized Code Symbol */}
+              <p className="select-none bg-gradient-to-tr from-accent to-white bg-clip-text font-mono text-8xl font-bold tracking-tighter text-transparent sm:text-9xl">
+                {"</>"}
+              </p>
+
+              {/* Status & Location Pill */}
+              <div className="about-layout__caption mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/20 px-4 py-1.5 text-sm">
+                <span className="relative flex size-2 shrink-0">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
+                  <span className="relative inline-flex size-2 rounded-full bg-accent" />
+                </span>
+                <span className="font-medium">{site.availabilityShort}</span>
+                <span className="text-muted-dim">·</span>
+                <span className="text-muted-dim">Kabul</span>
+              </div>
             </div>
-            <p className="about-layout__caption">
-              <span className="size-1.5 shrink-0 bg-accent" aria-hidden />
-              {site.availabilityShort}
-              <span className="text-muted-dim"> · </span>
-              Kabul
-            </p>
           </div>
 
           <div className="about-layout__copy">
