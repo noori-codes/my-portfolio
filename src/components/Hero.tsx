@@ -13,13 +13,9 @@ export function Hero() {
             {site.location}
           </p>
 
-          <h1 className="hero__title animate-rise delay-1">
-            {site.brand}
-          </h1>
+          <h1 className="hero__title animate-rise delay-1">{site.brand}</h1>
 
-          <p className="hero__lede animate-rise delay-2">
-            {site.headline}
-          </p>
+          <p className="hero__lede animate-rise delay-2">{site.headline}</p>
 
           <div className="hero__actions animate-rise delay-3">
             <Link href="/#work" className="btn btn-primary">

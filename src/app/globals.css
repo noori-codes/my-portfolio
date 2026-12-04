@@ -532,7 +532,9 @@ a {
 }
 
 .project-row {
-  transition: border-color 0.25s ease, background 0.25s ease;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
 }
 
 .project-row:hover {
@@ -1334,27 +1336,13 @@ button.browser-frame__url {
 }
 
 .hero-photo {
-  --hero-radius: 58% 42% 54% 46% / 48% 52% 48% 52%;
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1;
   width: 100%;
-  border-radius: var(--hero-radius);
-  box-shadow:
-    0 22px 48px -30px rgba(0, 0, 0, 0.9),
-    0 0 0 1px color-mix(in srgb, var(--border) 80%, transparent);
+  border-radius: 20%;
+  box-shadow: 0 22px 48px -30px rgba(0, 0, 0, 0.9);
   animation: hero-breathe 9s ease-in-out infinite;
-  will-change: transform, border-radius;
-}
-
-.hero-photo::after {
-  content: "";
-  position: absolute;
-  inset: clamp(0.4rem, 1.8vw, 0.65rem);
-  z-index: 2;
-  border-radius: inherit;
-  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
-  opacity: 0.55;
-  pointer-events: none;
+  will-change: transform;
 }
 
 .hero-photo-veil {
@@ -1362,22 +1350,13 @@ button.browser-frame__url {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background:
-    linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--background) 12%, transparent) 0%,
-      transparent 28%,
-      transparent 62%,
-      color-mix(in srgb, var(--background) 38%, transparent) 100%
-    );
-}
-
-.hero-dot {
-  position: absolute;
-  z-index: 3;
-  border-radius: 999px;
-  background: var(--accent);
-  animation: hero-dot 5s ease-in-out infinite;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--background) 12%, transparent) 0%,
+    transparent 28%,
+    transparent 62%,
+    color-mix(in srgb, var(--background) 38%, transparent) 100%
+  );
 }
 
 .hero-dot--a {
@@ -1443,18 +1422,6 @@ button.browser-frame__url {
   100% {
     transform: translateY(0);
     opacity: 0;
-  }
-}
-
-@keyframes hero-breathe {
-  0%,
-  100% {
-    transform: translateY(0);
-    border-radius: 58% 42% 54% 46% / 48% 52% 48% 52%;
-  }
-  50% {
-    transform: translateY(-4px);
-    border-radius: 52% 48% 48% 52% / 50% 48% 52% 50%;
   }
 }
 
