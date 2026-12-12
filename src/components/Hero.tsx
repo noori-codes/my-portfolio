@@ -42,6 +42,7 @@ export function Hero() {
                 alt={site.fullName}
                 fill
                 priority
+                unoptimized
                 sizes="(max-width: 700px) 58vw, (max-width: 1024px) 36vw, 420px"
                 className="object-cover object-[center_top] saturate-[0.94] contrast-[1.03]"
               />
