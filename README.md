@@ -61,12 +61,25 @@ EMAIL_FROM=your@email.com   # optional, defaults to EMAIL_USERNAME
 
 The API route is `POST /api/contact`.
 
+## GitHub activity calendar
+
+The home page contribution calendar uses GitHub's GraphQL API. Add a personal
+access token with access to public profile data to `.env.local`:
+
+```bash
+GITHUB_TOKEN=your-read-only-github-token
+```
+
+Set the same server-side environment variable in your hosting provider. Do not
+prefix it with `NEXT_PUBLIC_` or commit it. The contribution data is cached for
+one hour.
+
 ## Project structure
 
 ```
 src/
-  app/           # App Router pages + contact API
-  components/    # UI (Hero, FeaturedWork, BrowserFrame, …)
+  app/           # App Router pages + API routes
+  components/    # UI (Hero, FeaturedWork, GitHubActivity, …)
   lib/site.ts    # Site content & project data
 public/images/   # Photos, logos, screenshots
 ```

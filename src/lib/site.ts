@@ -47,6 +47,7 @@ export const site = {
     { name: "Work", path: "/#work" },
     { name: "About", path: "/#about" },
     { name: "Skills", path: "/#skills" },
+    { name: "Activity", path: "/#activity" },
     { name: "Contact", path: "/#contact" },
   ],
   skills: {
@@ -335,6 +336,7 @@ export const site = {
   contact: {
     email: "imrannoori1919@gmail.com",
     github: "https://github.com/noori-codes",
+    githubUsername: "noori-codes",
     portfolio: "https://noori.qzz.io",
     youtube: "https://www.youtube.com/@techwithimx",
     cv: "/Imran_Noori_CV.pdf",
