@@ -947,6 +947,7 @@ button.browser-frame__url {
 .github-activity__panel {
   margin-top: 2rem;
   padding: 1.25rem;
+  width: 100%;
   border: 1px solid var(--border);
   background: color-mix(in srgb, var(--surface) 88%, transparent);
 }
@@ -990,9 +991,10 @@ button.browser-frame__url {
 
 .github-activity__calendar {
   display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr);
+  grid-template-columns: 2rem max-content;
   gap: 0.5rem;
-  min-width: 47rem;
+  width: max-content;
+  margin-inline: auto;
 }
 
 .github-activity__day-labels {
@@ -1007,11 +1009,14 @@ button.browser-frame__url {
 }
 
 .github-activity__calendar-content {
-  min-width: 0;
+  width: max-content;
 }
 
 .github-activity__months {
   display: grid;
+  grid-auto-columns: 0.7rem;
+  grid-auto-flow: column;
+  gap: 0.25rem;
   height: 1.1rem;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.625rem;
@@ -1024,7 +1029,7 @@ button.browser-frame__url {
 
 .github-activity__weeks {
   display: grid;
-  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-columns: 0.7rem;
   grid-auto-flow: column;
   gap: 0.25rem;
 }
@@ -1040,11 +1045,7 @@ button.browser-frame__url {
   width: 0.7rem;
   height: 0.7rem;
   border-radius: 2px;
-  background: #161b22;
-}
-
-.github-activity__weeks .github-activity__day {
-  width: 100%;
+  background: #20252b;
 }
 
 .github-activity__day[data-level="1"] {

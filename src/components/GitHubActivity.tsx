@@ -127,7 +127,7 @@ export function GitHubActivity() {
                       <div
                         className="github-activity__months"
                         style={{
-                          gridTemplateColumns: `repeat(${calendar.weeks.length}, minmax(0, 1fr))`,
+                          gridTemplateColumns: `repeat(${calendar.weeks.length}, 0.7rem)`,
                         }}
                         aria-hidden
                       >
